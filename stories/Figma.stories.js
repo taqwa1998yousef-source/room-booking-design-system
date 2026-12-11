@@ -1,0 +1,3 @@
+import {boards,figmaLink} from './figma.js';
+export default {title:'Guidelines/Figma Integration'};
+export const DocumentationLinks={render:()=>{const root=document.createElement('main');root.className='ds';const h=document.createElement('h1');h.textContent='Figma documentation';const p=document.createElement('p');p.textContent='Open the corresponding foundation board. These links do not synchronize token values. Figma access permissions still apply.';root.append(h,p);for(const board of Object.keys(boards)){const section=document.createElement('p');section.append(figmaLink(board));root.append(section);}return root;}};

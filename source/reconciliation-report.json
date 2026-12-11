@@ -1,0 +1,20 @@
+{
+  "logicalTokens": 627,
+  "physicalVariables": 833,
+  "resolvedComparisons": 2499,
+  "aliasComparisons": 1860,
+  "valueGroups": 33,
+  "aliasGroups": 25,
+  "valueGroupMatches": 33,
+  "aliasGroupMatches": 25,
+  "method": "FNV-1a 32-bit fingerprints of sorted normalized name/mode/value or immediate alias target rows; group counts also matched. Not a cryptographic proof.",
+  "codeOnly": [
+    "layout.dashboard.reflow-medium",
+    "layout.dashboard.reflow-wide"
+  ],
+  "limitations": [
+    "Independent exhaustive Markdown extraction not performed",
+    "Composite shadow color has no dedicated Figma variable",
+    "Engineering generation and runtime QA pending"
+  ]
+}

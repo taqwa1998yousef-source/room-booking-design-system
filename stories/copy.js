@@ -1,0 +1,7 @@
+export function copyActions(key,value,mode,cssKeys=[]){
+ const group=document.createElement('div');group.className='ds-copy-actions';
+ const status=document.createElement('span');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ const actions=[['Copy name',key],['Copy value',typeof value==='string'?value:JSON.stringify(value,null,2)],['Copy CSS',cssKeys.map(k=>`var(--${k.replaceAll('.','-')})`).join('\n')],['Copy Dart',`RoomTokens.get('${key}', TokenMode.${mode.toLowerCase()})`]];
+ for(const [label,text] of actions){const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=!text;b.setAttribute('aria-label',`${label}: ${key}`);b.addEventListener('click',async()=>{try{if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(text);status.textContent=label.replace('Copy','Copied')+' ✓';}catch{status.textContent='Clipboard unavailable. Select and copy the text below.';const field=document.createElement('textarea');field.readOnly=true;field.value=text;field.setAttribute('aria-label','Text to copy');group.querySelector('textarea')?.remove();group.append(field);field.focus();field.select();}});group.append(b)}group.append(status);return group;
+}
+export function cssKeysFor(key,value){return value&&typeof value==='object'&&!('blur' in value)?Object.keys(value).map(k=>key+'.'+k):[key];}

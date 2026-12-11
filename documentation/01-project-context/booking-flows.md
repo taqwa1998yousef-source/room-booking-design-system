@@ -1,0 +1,3 @@
+# Hybrid Booking Flows
+Instant: search → choose available room → review configured total and method → confirm → confirmed booking. If slot becomes unavailable, retain filters and offer alternatives.
+Approval: search → choose room → review method and total → request → pending → administrator decision → confirmed or rejected. Multiple pending requests can conflict; administrator reviews oldest first, selects one and resolves conflicting requests, or rejects all after confirmation. Backend must enforce atomic slot allocation. Expiry threshold, notification timing and payment policy remain undecided. These are intended flows, not verified runtime behavior.
